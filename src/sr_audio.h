@@ -8,8 +8,8 @@
 #define SR_AUDIO_H
 
 #define MINIMP3_IMPLEMENTATION
-#include "../third_party/minimp3/minimp3_ex.h"
-#include "../third_party/sokol/sokol_audio.h"
+#include "minimp3/minimp3_ex.h"
+#include "sokol/sokol_audio.h"
 
 /* ── Data structures ─────────────────────────────────────────────── */
 

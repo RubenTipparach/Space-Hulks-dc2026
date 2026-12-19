@@ -1,0 +1,28 @@
+.{
+    .name = .drakesvoid,
+    .version = "0.1.0",
+    .fingerprint = 0x65579d11dfff61bb,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // Pinned to the last sokol revision the game builds against.
+        // Upstream renamed sg_image_usage.stream_update after this.
+        .sokol = .{
+            .url = "https://github.com/floooh/sokol/archive/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9.tar.gz",
+            .hash = "N-V-__8AAGWxYQD7PewsmBj8LihQ5koXFv3GB-Y1-LT0xKoY",
+        },
+        .stb = .{
+            .url = "https://github.com/nothings/stb/archive/21866938dc8288aec83f31bb02e655a0d3847cd7.tar.gz",
+            .hash = "N-V-__8AABpnVQAfc-_Z1Ukln4Ggju_W0TQP6avvfWaPvOBa",
+        },
+        .minimp3 = .{
+            .url = "https://github.com/lieff/minimp3/archive/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13.tar.gz",
+            .hash = "N-V-__8AAIxlDgJMWOmODtWNbkrdobc8YNRiibgVABH31Wvb",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "tests",
+    },
+}

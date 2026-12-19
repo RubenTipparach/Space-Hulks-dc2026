@@ -25,11 +25,11 @@ if not exist "build"             mkdir "build"
 :: Download sokol headers
 echo.
 echo Downloading sokol headers...
-curl -sL -o "third_party\sokol\sokol_app.h"  "https://raw.githubusercontent.com/floooh/sokol/master/sokol_app.h"
-curl -sL -o "third_party\sokol\sokol_gfx.h"  "https://raw.githubusercontent.com/floooh/sokol/master/sokol_gfx.h"
-curl -sL -o "third_party\sokol\sokol_glue.h"  "https://raw.githubusercontent.com/floooh/sokol/master/sokol_glue.h"
-curl -sL -o "third_party\sokol\sokol_log.h"   "https://raw.githubusercontent.com/floooh/sokol/master/sokol_log.h"
-curl -sL -o "third_party\sokol\sokol_audio.h" "https://raw.githubusercontent.com/floooh/sokol/master/sokol_audio.h"
+curl -sL -o "third_party\sokol\sokol_app.h"  "https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_app.h"
+curl -sL -o "third_party\sokol\sokol_gfx.h"  "https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_gfx.h"
+curl -sL -o "third_party\sokol\sokol_glue.h"  "https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_glue.h"
+curl -sL -o "third_party\sokol\sokol_log.h"   "https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_log.h"
+curl -sL -o "third_party\sokol\sokol_audio.h" "https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_audio.h"
 
 :: Verify downloads
 for %%f in (sokol_app.h sokol_gfx.h sokol_glue.h sokol_log.h sokol_audio.h) do (
@@ -43,12 +43,12 @@ echo [OK] sokol headers downloaded
 :: Download stb headers
 echo.
 echo Downloading stb headers...
-curl -sL -o "third_party\stb\stb_image.h" "https://raw.githubusercontent.com/nothings/stb/master/stb_image.h"
+curl -sL -o "third_party\stb\stb_image.h" "https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image.h"
 if not exist "third_party\stb\stb_image.h" (
     echo [FAIL] Failed to download stb_image.h
     exit /b 1
 )
-curl -sL -o "third_party\stb\stb_image_write.h" "https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h"
+curl -sL -o "third_party\stb\stb_image_write.h" "https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image_write.h"
 if not exist "third_party\stb\stb_image_write.h" (
     echo [FAIL] Failed to download stb_image_write.h
     exit /b 1
@@ -59,8 +59,8 @@ echo [OK] stb headers downloaded
 echo.
 echo Downloading minimp3...
 if not exist "third_party\minimp3" mkdir "third_party\minimp3"
-curl -sL -o "third_party\minimp3\minimp3.h"    "https://raw.githubusercontent.com/lieff/minimp3/master/minimp3.h"
-curl -sL -o "third_party\minimp3\minimp3_ex.h" "https://raw.githubusercontent.com/lieff/minimp3/master/minimp3_ex.h"
+curl -sL -o "third_party\minimp3\minimp3.h"    "https://raw.githubusercontent.com/lieff/minimp3/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13/minimp3.h"
+curl -sL -o "third_party\minimp3\minimp3_ex.h" "https://raw.githubusercontent.com/lieff/minimp3/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13/minimp3_ex.h"
 for %%f in (minimp3.h minimp3_ex.h) do (
     if not exist "third_party\minimp3\%%f" (
         echo [FAIL] Failed to download %%f
