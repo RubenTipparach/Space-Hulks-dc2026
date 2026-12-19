@@ -3,10 +3,10 @@
 #include <stdlib.h>
 
 #define STB_IMAGE_IMPLEMENTATION
-#include "../third_party/stb/stb_image.h"
+#include "stb/stb_image.h"
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "../third_party/stb/stb_image_write.h"
+#include "stb/stb_image_write.h"
 
 sr_texture sr_texture_load(const char *path) {
     sr_texture tex = {0};

@@ -10,10 +10,10 @@
 #endif
 
 #define SOKOL_IMPL
-#include "../third_party/sokol/sokol_app.h"
-#include "../third_party/sokol/sokol_gfx.h"
-#include "../third_party/sokol/sokol_glue.h"
-#include "../third_party/sokol/sokol_log.h"
+#include "sokol/sokol_app.h"
+#include "sokol/sokol_gfx.h"
+#include "sokol/sokol_glue.h"
+#include "sokol/sokol_log.h"
 
 #include "sr_math.h"
 #include "sr_raster.h"
@@ -2303,7 +2303,7 @@ static void frame_limiter(void) { /* WASM: requestAnimationFrame handles this */
 
 /* ── PNG screenshot ──────────────────────────────────────────────── */
 
-#include "../third_party/stb/stb_image_write.h"
+#include "stb/stb_image_write.h"
 
 static void save_screenshot(const uint32_t *pixels, int w, int h) {
 #ifdef _WIN32

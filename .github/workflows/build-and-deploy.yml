@@ -29,15 +29,15 @@ jobs:
       - name: Download dependencies
         run: |
           mkdir -p third_party/sokol third_party/stb third_party/minimp3
-          curl -sL -o third_party/sokol/sokol_app.h  https://raw.githubusercontent.com/floooh/sokol/master/sokol_app.h
-          curl -sL -o third_party/sokol/sokol_gfx.h  https://raw.githubusercontent.com/floooh/sokol/master/sokol_gfx.h
-          curl -sL -o third_party/sokol/sokol_glue.h https://raw.githubusercontent.com/floooh/sokol/master/sokol_glue.h
-          curl -sL -o third_party/sokol/sokol_log.h  https://raw.githubusercontent.com/floooh/sokol/master/sokol_log.h
-          curl -sL -o third_party/sokol/sokol_audio.h https://raw.githubusercontent.com/floooh/sokol/master/sokol_audio.h
-          curl -sL -o third_party/stb/stb_image.h    https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
-          curl -sL -o third_party/stb/stb_image_write.h https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
-          curl -sL -o third_party/minimp3/minimp3.h    https://raw.githubusercontent.com/lieff/minimp3/master/minimp3.h
-          curl -sL -o third_party/minimp3/minimp3_ex.h https://raw.githubusercontent.com/lieff/minimp3/master/minimp3_ex.h
+          curl -sL -o third_party/sokol/sokol_app.h  https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_app.h
+          curl -sL -o third_party/sokol/sokol_gfx.h  https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_gfx.h
+          curl -sL -o third_party/sokol/sokol_glue.h https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_glue.h
+          curl -sL -o third_party/sokol/sokol_log.h  https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_log.h
+          curl -sL -o third_party/sokol/sokol_audio.h https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_audio.h
+          curl -sL -o third_party/stb/stb_image.h    https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image.h
+          curl -sL -o third_party/stb/stb_image_write.h https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image_write.h
+          curl -sL -o third_party/minimp3/minimp3.h    https://raw.githubusercontent.com/lieff/minimp3/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13/minimp3.h
+          curl -sL -o third_party/minimp3/minimp3_ex.h https://raw.githubusercontent.com/lieff/minimp3/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13/minimp3_ex.h
 
       - name: Build WASM
         run: |
@@ -72,6 +72,40 @@ jobs:
         with:
           path: build/web/
 
+  build-zig:
+    name: Zig Build & Rasterizer Parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Install Linux dev packages
+        run: sudo apt-get update && sudo apt-get install -y libgl-dev libx11-dev libxi-dev libxcursor-dev libasound2-dev
+
+      - name: Rasterizer parity, C vs Zig (debug, safety checks on)
+        run: zig build test -Doptimize=debug
+
+      - name: Rasterizer parity, C vs Zig (fast)
+        run: zig build test -Doptimize=fast
+
+      - name: Native Linux build
+        run: zig build
+
+      - name: Windows cross-compile
+        run: zig build -Dtarget=x86_64-windows-gnu
+
+      - name: Install Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.51
+
+      - name: Web build
+        run: zig build web
+
   build-windows:
     name: Windows Build
     runs-on: windows-latest
@@ -84,15 +118,15 @@ jobs:
         shell: bash
         run: |
           mkdir -p third_party/sokol third_party/stb third_party/minimp3
-          curl -sL -o third_party/sokol/sokol_app.h  https://raw.githubusercontent.com/floooh/sokol/master/sokol_app.h
-          curl -sL -o third_party/sokol/sokol_gfx.h  https://raw.githubusercontent.com/floooh/sokol/master/sokol_gfx.h
-          curl -sL -o third_party/sokol/sokol_glue.h https://raw.githubusercontent.com/floooh/sokol/master/sokol_glue.h
-          curl -sL -o third_party/sokol/sokol_log.h  https://raw.githubusercontent.com/floooh/sokol/master/sokol_log.h
-          curl -sL -o third_party/sokol/sokol_audio.h https://raw.githubusercontent.com/floooh/sokol/master/sokol_audio.h
-          curl -sL -o third_party/stb/stb_image.h    https://raw.githubusercontent.com/nothings/stb/master/stb_image.h
-          curl -sL -o third_party/stb/stb_image_write.h https://raw.githubusercontent.com/nothings/stb/master/stb_image_write.h
-          curl -sL -o third_party/minimp3/minimp3.h    https://raw.githubusercontent.com/lieff/minimp3/master/minimp3.h
-          curl -sL -o third_party/minimp3/minimp3_ex.h https://raw.githubusercontent.com/lieff/minimp3/master/minimp3_ex.h
+          curl -sL -o third_party/sokol/sokol_app.h  https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_app.h
+          curl -sL -o third_party/sokol/sokol_gfx.h  https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_gfx.h
+          curl -sL -o third_party/sokol/sokol_glue.h https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_glue.h
+          curl -sL -o third_party/sokol/sokol_log.h  https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_log.h
+          curl -sL -o third_party/sokol/sokol_audio.h https://raw.githubusercontent.com/floooh/sokol/a37bf6106fc5ca8638b97d66eb59ff7d5ae209a9/sokol_audio.h
+          curl -sL -o third_party/stb/stb_image.h    https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image.h
+          curl -sL -o third_party/stb/stb_image_write.h https://raw.githubusercontent.com/nothings/stb/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_image_write.h
+          curl -sL -o third_party/minimp3/minimp3.h    https://raw.githubusercontent.com/lieff/minimp3/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13/minimp3.h
+          curl -sL -o third_party/minimp3/minimp3_ex.h https://raw.githubusercontent.com/lieff/minimp3/1e6bba12c4e0a9dbe6f6df3f2b63948afd408a13/minimp3_ex.h
 
       - name: Build Windows exe
         shell: bash

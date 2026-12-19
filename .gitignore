@@ -21,3 +21,6 @@ utilities/LevelEditor.Tests/obj/Debug/
 utilities/LevelEditor.Tests/.vs/
 utilities/LevelEditor.Tests/obj/
 spacehulks.sav
+zig-out/
+.zig-cache/
+zig-pkg/
